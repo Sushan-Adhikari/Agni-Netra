@@ -1,54 +1,102 @@
-Agni Netra
+<img src="web/logo.svg" width="80" alt="">
 
-## Synopsis
+# Agni Netra
 
-Our project `Agni-Netra` is driven by the urgent need to address the ecological, environmental, and economic impacts of forest fires, particularly in Nepal where these incidents often wreak havoc with devastating consequences. Despite commendable efforts in forest restoration, the months of March and April pose significant threats to our progress due to the rampant occurrence of uncontrolled fires. Shockingly, in 2021 alone, Nepal recorded a staggering 6279 forest fires, as reported by the Nepal Economic Forum.
+A camera that watches a forest and sends a text message when it sees fire or smoke. The name is Nepali for "eye of fire".
 
-Compounding this issue, Nepal ranks 10th globally in the 2021 Long-Term Climate Risk Index, underscoring the escalating danger posed by forest fires exacerbated by increasingly hot and dry conditions.
+**[Try it on photos or with your camera](https://sushan-adhikari.github.io/Agni-Netra/)**
 
-To combat this pressing challenge, we propose the development of a portable forest fire detection device. In essence, it comprises a sophisticated computer vision model designed to swiftly detect forest fires, complemented by a hardware-accelerated feedback system. This system operates as follows:
+![The page: a photo of a wildfire with a box around the smoke, and a slider for how sure it has to be](docs/app.webp)
 
-- Real-time Fire Detection: Utilizing cameras, our system employs real-time inference to swiftly identify the presence of forest fires, enhancing response times and minimizing damage.
-- Alert Mechanism: Upon detecting a fire, the device promptly sends crucial information including GPS coordinates and images of the fire to forest rangers or relevant authorities. This rapid dissemination of data enables swift and targeted intervention, potentially mitigating the severity of the fire.
+Made in May 2024 by Sushan Adhikari, Phiroj Kumar Sah ([phirojshah](https://github.com/phirojshah)) and Mahesh Parajuli. In 2026 I tested the model on photos from elsewhere, fixed the program for the Raspberry Pi and added the web page.
 
-By deploying this innovative solution, we aim to significantly enhance our capacity to detect and respond to forest fires, ultimately safeguarding our precious natural resources and communities from the devastating impacts of these destructive events.
+## How to use it
 
-## AI Tools Details
+Pick one of the photos, or use your own photo or camera. The slider sets how sure the model must be before a message is sent. Move it to see how many fires are missed and how many alarms are false at each setting. Everything runs in your browser, and your pictures stay there.
 
-- finalmodel.pt pytorch model fine tuned with yolov8n architecture.
-- Uses OpenCV for boundary box display in real time video
+## How the device works
 
-## Hardware Details
-
-- Uses SBC like Raspberry PI for real time forest detection
-- PI detects and sends a HTTP GET request to ESP32 Microcontroller with Image link and Number as parameter
-- ESP32 sends AT commands to A9G Pudding(A9G GPRS GPS Development Board Core Module Wireless Data Transmission Antenna
-) which then gets the GPS data and then sends the message to the number with image and coordinates
-
-## Steps for running the Fire inference Model
-
-- `pip3 install -r requirements.txt`
-- `python3 AgniNetra.py`
-
-## Steps For Hardware
-
-<center>
-    <img src="./images/Hardware_Components.png" width="300" height="300"/>
-</center>
-
-- The components should be connected according to schematics
-- Before uploading the code on `hardware/hardware.ino` change the following line to your SSID and password
-
-```c
-const char* Sim800Lid = "Your SSID";
-const char* paSim800Lword = "Your Password";
+```mermaid
+flowchart LR
+  camera[Camera] --> pi["Raspberry Pi<br>YOLOv8m on every picture"]
+  pi -- "sure enough in 3 pictures running<br>GET /firedetected over Wi-Fi" --> esp[ESP32]
+  esp -- "AT commands" --> a9g[A9G phone module]
+  a9g -- "text message" --> ranger[Forest ranger]
 ```
 
-## Screenshots
+| The parts | Messages it sent in May 2024 | First test on a laptop |
+|---|---|---|
+| ![Wiring](docs/wiring.jpg) | ![Text messages](docs/message.jpg) | ![A detected flame](docs/laptop-test.jpg) |
 
-![image](./images/Fire_Detection.png)
-![image2](./images/Smoke_Detection.png)
-<img src="./images/Message.jpg" width="300" height="300">
-![image3](./images/Serial_Monitor.png)
-![image4](./images/Both_Fire_and_Smoke_Detection.png)
-![image4](./images/fire_rasbberry_%20camera.png)
+The coordinates in the message are fixed in the firmware. We did not finish reading them from GPS.
+
+## How good is it?
+
+On our own validation photos it looked good. On photos from another collection it does not.
+
+| | Our validation set, 1,062 photos | [D-Fire](https://github.com/gaiasd/DFireDataset) test set, 4,306 photos |
+|---|---|---|
+| Average precision, fire (at 0.5 overlap) | 0.929 | 0.313 |
+| Average precision, smoke | 0.821 | 0.240 |
+
+What that means for alarms, on D-Fire:
+
+| Message sent from | Photos with fire or smoke noticed | False alarms on other photos |
+|---|---|---|
+| 25% sure | 67.7% | 29.2% |
+| 50% sure | 34.0% | 10.3% |
+| 65% sure, our choice in 2024 | 14.8% | 2.9% |
+
+So it is a prototype, not something to rely on. The first column comes from the training notebook in [`legacy/`](legacy/Agni_Netra.ipynb), the others from [`evaluation/results.json`](evaluation/results.json). I could not check whether our training photos also appear in D-Fire. If some do, the real results are lower still.
+
+## Run it
+
+**The web page** needs only Python:
+
+```sh
+git clone https://github.com/Sushan-Adhikari/Agni-Netra
+cd Agni-Netra
+make serve            # http://localhost:8000
+```
+
+**The device program** runs on a Raspberry Pi or a laptop, with a camera or a video:
+
+```sh
+pip install opencv-python ultralytics==8.4.260
+export ALERT_PHONE=+977XXXXXXXXXX DEVICE_URL=http://192.168.1.50   # leave out to only print alarms
+python device/agni_netra.py --show
+```
+
+For the ESP32, put your Wi-Fi name and password into [`device/firmware.ino`](device/firmware.ino) and upload it with the Arduino IDE.
+
+**The tests** need Node 20 and Python 3. `make evaluate` repeats the D-Fire measurement (600 MB download, `pip install -r requirements.txt`).
+
+```sh
+make test
+```
+
+## Train a better model
+
+[Open the training notebook in Colab](https://colab.research.google.com/github/Sushan-Adhikari/Agni-Netra/blob/main/tools/train.ipynb), choose a GPU and run all cells. It trains on the training part of D-Fire, tests once on the test part and prints both models side by side. I have not run it to the end yet.
+
+## What was wrong with the 2024 program
+
+- It could not start as committed, because a file it imports was missing.
+- It called `/fire detected`, but the firmware listens to `/firedetected`.
+- One picture was enough for an alarm. Now three in a row are needed, and then it stays quiet for a minute.
+- The README said YOLOv8n. The trained model is YOLOv8m, with 25.8 million parameters.
+
+The program, notebook and helpers from 2024 are in [`legacy/`](legacy). Keys and phone numbers in them are masked.
+
+## Folders
+
+| | |
+|---|---|
+| `device/` | Raspberry Pi program and ESP32 firmware |
+| `web/` | The page. `model.onnx` is the 2024 model with 8-bit weights |
+| `evaluation/` | Test on D-Fire, with the results for every photo |
+| `tools/` | Export for the web, and training |
+
+## Licences
+
+The model was trained with [Ultralytics YOLOv8](https://github.com/ultralytics/ultralytics), which is under AGPL-3.0, so the same licence applies to the model and to programs that use it. The example photos are listed with their authors in [`web/photos/credits.json`](web/photos/credits.json). D-Fire: P. V. A. B. de Venâncio, A. C. Lisboa, A. V. Barbosa, *Neural Computing and Applications*, 2022.

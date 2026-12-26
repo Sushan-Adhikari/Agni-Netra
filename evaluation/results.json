@@ -1,0 +1,29 @@
+{
+ "images": 4306,
+ "average precision at 0.5 overlap": {
+  "Fire": 0.313,
+  "Smoke": 0.24
+ },
+ "boxes": {
+  "Fire": 2878,
+  "Smoke": 2315
+ },
+ "alarm per image": {
+  "0.25": {
+   "fires and smoke noticed": 0.677,
+   "images with flames noticed": 0.795,
+   "false alarms on images without either": 0.292
+  },
+  "0.5": {
+   "fires and smoke noticed": 0.34,
+   "images with flames noticed": 0.395,
+   "false alarms on images without either": 0.103
+  },
+  "0.65": {
+   "fires and smoke noticed": 0.148,
+   "images with flames noticed": 0.172,
+   "false alarms on images without either": 0.029
+  }
+ },
+ "images with fire or smoke": 2301
+}

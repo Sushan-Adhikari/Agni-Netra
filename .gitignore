@@ -1,0 +1,9 @@
+evaluation/data/
+seen/
+.venv/
+__pycache__/
+.DS_Store
+*.onnx
+!web/model.onnx
+
+.pytest_cache/

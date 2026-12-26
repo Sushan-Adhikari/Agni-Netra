@@ -1,0 +1,9 @@
+{
+ "dataset": "https://huggingface.co/datasets/badsaarow/d-fire",
+ "revision": "27f81e6f7d32fe3b29d366da9573b6150a3d148f",
+ "sha256": [
+  "03d222a4ba8752af9fdcf47979b89bed7e5b93e1e147d62d304afffdda79a85b",
+  "03920cc483d9216ccf6e820cbf9920ae37aa3b4696aad4cb13495adc456d9b4e",
+  "0b5405d2e77ed3dcd78176abb49f257bda8628c5d8620d1cd8add9f0fe6973d2"
+ ]
+}

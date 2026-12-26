@@ -1,0 +1,390 @@
+[
+ {
+  "name": "column",
+  "label": "Smoke over a road",
+  "real": true,
+  "page": "https://commons.wikimedia.org/wiki/File:Smoke_column_from_the_Borel_Fire_on_August_8,_2024.jpg",
+  "licence": "Public domain",
+  "by": "InciWeb",
+  "boxes": [
+   {
+    "kind": "Smoke",
+    "score": 0.709,
+    "x": 0.0,
+    "y": 0.0,
+    "w": 0.8126,
+    "h": 0.6763
+   },
+   {
+    "kind": "Smoke",
+    "score": 0.221,
+    "x": 0.4341,
+    "y": 0.0,
+    "w": 0.3874,
+    "h": 0.6954
+   },
+   {
+    "kind": "Smoke",
+    "score": 0.112,
+    "x": 0.0,
+    "y": 0.0031,
+    "w": 0.3918,
+    "h": 0.6917
+   },
+   {
+    "kind": "Smoke",
+    "score": 0.088,
+    "x": 0.7254,
+    "y": 0.6001,
+    "w": 0.1112,
+    "h": 0.1005
+   },
+   {
+    "kind": "Fire",
+    "score": 0.052,
+    "x": 0.3957,
+    "y": 0.3352,
+    "w": 0.1401,
+    "h": 0.2974
+   }
+  ]
+ },
+ {
+  "name": "plume",
+  "label": "Smoke over a forest",
+  "real": true,
+  "page": "https://commons.wikimedia.org/wiki/File:Cameron_Peak_Fire_smoke.jpg",
+  "licence": "Public domain",
+  "by": "Arapaho and Roosevelt National Forests and Pawnee National Grassland",
+  "boxes": [
+   {
+    "kind": "Smoke",
+    "score": 0.537,
+    "x": 0.2053,
+    "y": 0.2573,
+    "w": 0.62,
+    "h": 0.514
+   },
+   {
+    "kind": "Smoke",
+    "score": 0.16,
+    "x": 0.3837,
+    "y": 0.1606,
+    "w": 0.6162,
+    "h": 0.5794
+   }
+  ]
+ },
+ {
+  "name": "elkhorn",
+  "label": "Large smoke cloud",
+  "real": true,
+  "page": "https://commons.wikimedia.org/wiki/File:Elkhorn_Fire_7.30.2023.jpg",
+  "licence": "Public domain",
+  "by": "unknown author",
+  "boxes": [
+   {
+    "kind": "Smoke",
+    "score": 0.64,
+    "x": 0.1307,
+    "y": 0.2114,
+    "w": 0.8319,
+    "h": 0.6339
+   }
+  ]
+ },
+ {
+  "name": "wall",
+  "label": "Fire across a lake",
+  "real": true,
+  "page": "https://commons.wikimedia.org/wiki/File:Huge_fire_flames_from_forest_fire.jpg",
+  "licence": "Public domain",
+  "by": "Murphy Karen, U.S. Fish and Wildlife Service",
+  "boxes": [
+   {
+    "kind": "Fire",
+    "score": 0.676,
+    "x": 0.5853,
+    "y": 0.5212,
+    "w": 0.1281,
+    "h": 0.1093
+   },
+   {
+    "kind": "Fire",
+    "score": 0.61,
+    "x": 0.3825,
+    "y": 0.5921,
+    "w": 0.1779,
+    "h": 0.0485
+   },
+   {
+    "kind": "Smoke",
+    "score": 0.167,
+    "x": 0.0024,
+    "y": 0.0018,
+    "w": 0.977,
+    "h": 0.6164
+   }
+  ]
+ },
+ {
+  "name": "flames",
+  "label": "Dark smoke",
+  "real": true,
+  "page": "https://commons.wikimedia.org/wiki/File:Flames_of_fire_in_forest.jpg",
+  "licence": "Public domain",
+  "by": "Murphy Karen, U.S. Fish and Wildlife Service",
+  "boxes": [
+   {
+    "kind": "Smoke",
+    "score": 0.37,
+    "x": 0.0333,
+    "y": 0.0004,
+    "w": 0.8751,
+    "h": 0.7928
+   },
+   {
+    "kind": "Fire",
+    "score": 0.227,
+    "x": 0.0294,
+    "y": 0.0,
+    "w": 0.9007,
+    "h": 0.7979
+   },
+   {
+    "kind": "Fire",
+    "score": 0.162,
+    "x": 0.672,
+    "y": 0.5769,
+    "w": 0.0823,
+    "h": 0.1932
+   },
+   {
+    "kind": "Smoke",
+    "score": 0.157,
+    "x": 0.0606,
+    "y": 0.0754,
+    "w": 0.4349,
+    "h": 0.6941
+   },
+   {
+    "kind": "Smoke",
+    "score": 0.097,
+    "x": 0.4107,
+    "y": 0.6463,
+    "w": 0.2564,
+    "h": 0.1525
+   },
+   {
+    "kind": "Smoke",
+    "score": 0.094,
+    "x": 0.0716,
+    "y": 0.2468,
+    "w": 0.2256,
+    "h": 0.52
+   },
+   {
+    "kind": "Fire",
+    "score": 0.063,
+    "x": 0.2988,
+    "y": 0.3897,
+    "w": 0.1973,
+    "h": 0.343
+   }
+  ]
+ },
+ {
+  "name": "creeping",
+  "label": "Low fire on the ground",
+  "real": true,
+  "page": "https://commons.wikimedia.org/wiki/File:Creeping_Flames_through_the_Ponderosa_Forest_(54210807661).jpg",
+  "licence": "Public domain",
+  "by": "Grand Canyon NPS",
+  "boxes": [
+   {
+    "kind": "Fire",
+    "score": 0.189,
+    "x": 0.2742,
+    "y": 0.2824,
+    "w": 0.1566,
+    "h": 0.0712
+   },
+   {
+    "kind": "Fire",
+    "score": 0.078,
+    "x": 0.0011,
+    "y": 0.4063,
+    "w": 0.8202,
+    "h": 0.5937
+   },
+   {
+    "kind": "Fire",
+    "score": 0.075,
+    "x": 0.369,
+    "y": 0.2918,
+    "w": 0.0599,
+    "h": 0.0293
+   },
+   {
+    "kind": "Fire",
+    "score": 0.065,
+    "x": 0.0918,
+    "y": 0.5254,
+    "w": 0.3986,
+    "h": 0.1584
+   },
+   {
+    "kind": "Fire",
+    "score": 0.063,
+    "x": 0.0024,
+    "y": 0.5863,
+    "w": 0.5371,
+    "h": 0.4137
+   },
+   {
+    "kind": "Fire",
+    "score": 0.059,
+    "x": 0.0152,
+    "y": 0.5385,
+    "w": 0.302,
+    "h": 0.1569
+   }
+  ]
+ },
+ {
+  "name": "gulch",
+  "label": "Distant smoke",
+  "real": true,
+  "page": "https://commons.wikimedia.org/wiki/File:Pine_Gulch_Fire.jpg",
+  "licence": "Public domain",
+  "by": "Jim Caldwell",
+  "boxes": [
+   {
+    "kind": "Smoke",
+    "score": 0.146,
+    "x": 0.0087,
+    "y": 0.2419,
+    "w": 0.6484,
+    "h": 0.4632
+   },
+   {
+    "kind": "Fire",
+    "score": 0.117,
+    "x": 0.5447,
+    "y": 0.7075,
+    "w": 0.0237,
+    "h": 0.0267
+   },
+   {
+    "kind": "Smoke",
+    "score": 0.088,
+    "x": 0.0095,
+    "y": 0.2309,
+    "w": 0.4887,
+    "h": 0.3209
+   }
+  ]
+ },
+ {
+  "name": "sunset",
+  "label": "Hills at sunset",
+  "real": false,
+  "page": "https://commons.wikimedia.org/wiki/File:Sunset_in_Hehuanshan,_Taroko_National_Park.jpg",
+  "licence": "CC0",
+  "by": "Mark \u9ad8\u7dad\u9686",
+  "boxes": []
+ },
+ {
+  "name": "orange",
+  "label": "Red sky",
+  "real": false,
+  "page": "https://commons.wikimedia.org/wiki/File:The_sky_and_mountains_glow_orange_as_the_sun_%22sets%22_during_the_summer_solstice_on_Wednesday,_June_21,_2017._During_the_summer_(e1cab3b6-d397-4a1b-9f86-ebdf8229a58d).JPG",
+  "licence": "Public domain",
+  "by": "NPS Photo / Emily Mesner",
+  "boxes": [
+   {
+    "kind": "Smoke",
+    "score": 0.234,
+    "x": 0.0014,
+    "y": 0.0073,
+    "w": 0.3994,
+    "h": 0.3972
+   },
+   {
+    "kind": "Smoke",
+    "score": 0.175,
+    "x": 0.0038,
+    "y": 0.0016,
+    "w": 0.9602,
+    "h": 0.4283
+   },
+   {
+    "kind": "Fire",
+    "score": 0.154,
+    "x": 0.6233,
+    "y": 0.4113,
+    "w": 0.0767,
+    "h": 0.0542
+   },
+   {
+    "kind": "Fire",
+    "score": 0.123,
+    "x": 0.6147,
+    "y": 0.4128,
+    "w": 0.218,
+    "h": 0.0717
+   },
+   {
+    "kind": "Fire",
+    "score": 0.087,
+    "x": 0.3206,
+    "y": 0.3711,
+    "w": 0.1021,
+    "h": 0.0524
+   },
+   {
+    "kind": "Fire",
+    "score": 0.064,
+    "x": 0.6151,
+    "y": 0.494,
+    "w": 0.1491,
+    "h": 0.0342
+   }
+  ]
+ },
+ {
+  "name": "fog",
+  "label": "Fog on a hill",
+  "real": false,
+  "page": "https://commons.wikimedia.org/wiki/File:Clouds_and_fog_over_Lost_Horse_Valley_(50863680453).jpg",
+  "licence": "Public domain",
+  "by": "Joshua Tree National Park",
+  "boxes": [
+   {
+    "kind": "Smoke",
+    "score": 0.111,
+    "x": 0.5904,
+    "y": 0.5077,
+    "w": 0.1366,
+    "h": 0.1021
+   },
+   {
+    "kind": "Smoke",
+    "score": 0.073,
+    "x": 0.5919,
+    "y": 0.4911,
+    "w": 0.2968,
+    "h": 0.1183
+   }
+  ]
+ },
+ {
+  "name": "queen",
+  "label": "Evening clouds",
+  "real": false,
+  "page": "https://commons.wikimedia.org/wiki/File:Queen_Valley_overlooking_Ryan_Mountain_at_sunset_(50065968961).jpg",
+  "licence": "Public domain",
+  "by": "Joshua Tree National Park",
+  "boxes": []
+ }
+]

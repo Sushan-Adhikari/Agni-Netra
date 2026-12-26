@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agni Netra: a camera that looks for forest fires</title>
+<meta name="description" content="Try the fire and smoke detector from Agni Netra on example photos, your own photo or your camera. It runs in your browser.">
+<link rel="icon" href="logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1><img src="logo.svg" alt="" width="72" height="72">Agni Netra</h1>
+  <p>A camera that watches a forest and sends a text message when it sees fire or smoke. Pick a photo to see what it notices.</p>
+</header>
+<main>
+  <figure>
+    <div id="frame"><img id="photo" alt=""><video id="video" playsinline muted hidden></video><div id="marks"></div></div>
+    <figcaption id="caption"></figcaption>
+  </figure>
+  <section class="answer" aria-live="polite">
+    <p id="verdict"></p>
+    <p id="detail"></p>
+    <label for="limit">Send a message from <output id="limitText"></output> sure</label>
+    <input id="limit" type="range" min="5" max="95" step="5" value="50">
+    <p id="trade"></p>
+    <div class="own"><label class="button"><input id="file" type="file" accept="image/*">Use your photo</label><button id="camera">Use the camera</button></div>
+    <p id="note">The first time, this downloads the model (26 MB). Your pictures stay on your device.</p>
+    <progress id="progress" max="1" value="0" hidden></progress>
+  </section>
+  <div id="strip" role="group" aria-label="Example photos"></div>
+</main>
+<section class="how">
+  <h2>How the device works</h2>
+  <ol>
+    <li><b>Look.</b> A Raspberry Pi runs a YOLOv8 model on every camera picture. The model was trained on photos of fire and smoke.</li>
+    <li><b>Decide.</b> If it is sure enough, it calls an ESP32 board over Wi-Fi.</li>
+    <li><b>Warn.</b> The ESP32 tells an A9G phone module to send a text message with the place.</li>
+  </ol>
+  <div class="proof">
+    <figure><img src="wiring.jpg" alt="Raspberry Pi with camera, connected over Wi-Fi to an ESP32, which is wired to an A9G module" loading="lazy" width="765" height="900"><figcaption>The parts and how they are connected</figcaption></figure>
+    <figure><img src="message.jpg" alt="Two text messages: Possible fire detected, with coordinates and a link to a picture" loading="lazy" width="460" height="690"><figcaption>Messages it sent while we tested it in May 2024. The coordinates were fixed in the code, because reading GPS was not finished.</figcaption></figure>
+  </div>
+</section>
+<footer>Made in May 2024 by Sushan Adhikari, Phiroj Kumar Sah and Mahesh Parajuli. <a href="https://github.com/Sushan-Adhikari/Agni-Netra">Code, training results and tests</a></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

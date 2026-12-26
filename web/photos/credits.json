@@ -1,0 +1,79 @@
+{
+ "column": {
+  "label": "Smoke over a road",
+  "real": true,
+  "page": "https://commons.wikimedia.org/wiki/File:Smoke_column_from_the_Borel_Fire_on_August_8,_2024.jpg",
+  "licence": "Public domain",
+  "by": "InciWeb"
+ },
+ "plume": {
+  "label": "Smoke over a forest",
+  "real": true,
+  "page": "https://commons.wikimedia.org/wiki/File:Cameron_Peak_Fire_smoke.jpg",
+  "licence": "Public domain",
+  "by": "Arapaho and Roosevelt National Forests and Pawnee National Grassland"
+ },
+ "elkhorn": {
+  "label": "Large smoke cloud",
+  "real": true,
+  "page": "https://commons.wikimedia.org/wiki/File:Elkhorn_Fire_7.30.2023.jpg",
+  "licence": "Public domain",
+  "by": "unknown author"
+ },
+ "wall": {
+  "label": "Fire across a lake",
+  "real": true,
+  "page": "https://commons.wikimedia.org/wiki/File:Huge_fire_flames_from_forest_fire.jpg",
+  "licence": "Public domain",
+  "by": "Murphy Karen, U.S. Fish and Wildlife Service"
+ },
+ "flames": {
+  "label": "Dark smoke",
+  "real": true,
+  "page": "https://commons.wikimedia.org/wiki/File:Flames_of_fire_in_forest.jpg",
+  "licence": "Public domain",
+  "by": "Murphy Karen, U.S. Fish and Wildlife Service"
+ },
+ "creeping": {
+  "label": "Low fire on the ground",
+  "real": true,
+  "page": "https://commons.wikimedia.org/wiki/File:Creeping_Flames_through_the_Ponderosa_Forest_(54210807661).jpg",
+  "licence": "Public domain",
+  "by": "Grand Canyon NPS"
+ },
+ "gulch": {
+  "label": "Distant smoke",
+  "real": true,
+  "page": "https://commons.wikimedia.org/wiki/File:Pine_Gulch_Fire.jpg",
+  "licence": "Public domain",
+  "by": "Jim Caldwell"
+ },
+ "sunset": {
+  "label": "Hills at sunset",
+  "real": false,
+  "page": "https://commons.wikimedia.org/wiki/File:Sunset_in_Hehuanshan,_Taroko_National_Park.jpg",
+  "licence": "CC0",
+  "by": "Mark 高維隆"
+ },
+ "orange": {
+  "label": "Red sky",
+  "real": false,
+  "page": "https://commons.wikimedia.org/wiki/File:The_sky_and_mountains_glow_orange_as_the_sun_%22sets%22_during_the_summer_solstice_on_Wednesday,_June_21,_2017._During_the_summer_(e1cab3b6-d397-4a1b-9f86-ebdf8229a58d).JPG",
+  "licence": "Public domain",
+  "by": "NPS Photo / Emily Mesner"
+ },
+ "fog": {
+  "label": "Fog on a hill",
+  "real": false,
+  "page": "https://commons.wikimedia.org/wiki/File:Clouds_and_fog_over_Lost_Horse_Valley_(50863680453).jpg",
+  "licence": "Public domain",
+  "by": "Joshua Tree National Park"
+ },
+ "queen": {
+  "label": "Evening clouds",
+  "real": false,
+  "page": "https://commons.wikimedia.org/wiki/File:Queen_Valley_overlooking_Ryan_Mountain_at_sunset_(50065968961).jpg",
+  "licence": "Public domain",
+  "by": "Joshua Tree National Park"
+ }
+}
