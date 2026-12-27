@@ -14,6 +14,8 @@ Made in May 2024 by Sushan Adhikari, Phiroj Kumar Sah ([phirojshah](https://gith
 
 Pick one of the photos, or use your own photo or camera. The slider sets how sure the model must be before a message is sent. Move it to see how many fires are missed and how many alarms are false at each setting. Everything runs in your browser, and your pictures stay there.
 
+**[How it works](https://sushan-adhikari.github.io/Agni-Netra/how.html)** shows how 8,400 guesses become one box, how to choose the limit, how we trained the model and where it fails.
+
 ## How the device works
 
 ```mermaid

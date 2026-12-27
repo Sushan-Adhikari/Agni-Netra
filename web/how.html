@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Agni Netra works</title>
+<meta name="description" content="How a camera finds forest fires: 8,400 guesses per picture, one box, three pictures in a row and a text message. With the training, the math and the mistakes.">
+<link rel="icon" href="logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="how.css">
+</head>
+<body>
+<header>
+  <h1><a href="./"><img src="logo.svg" alt="Agni Netra" width="72" height="72"></a>From a picture to a warning</h1>
+  <p>Smoke is easiest to act on while the fire is still small, but nobody can watch a whole forest. A camera can, if it knows what to look for. <a href="./">Try the detector</a></p>
+</header>
+
+<section class="board">
+  <h2>The way of a picture</h2>
+  <ol class="signs">
+    <li><b>Camera</b>takes picture after picture</li>
+    <li><b>Raspberry Pi</b>runs the YOLOv8m model on each one</li>
+    <li><b>Three in a row</b>have to show fire or smoke</li>
+    <li><b>ESP32 board</b>gets a request over Wi-Fi</li>
+    <li><b>A9G module</b>sends a text message</li>
+    <li><b>Forest ranger</b>reads it and decides</li>
+  </ol>
+  <p>The request to the ESP32 is an ordinary web address. This one asks for a message about smoke that the model is 71% sure of:</p>
+  <pre>GET /firedetected?number=+977…&amp;data=Smoke_71_percent_at_14:05</pre>
+  <p>The ESP32 passes the text on to the phone module with AT commands, the same short commands that old modems used. So the forest needs a phone signal but no internet.</p>
+</section>
+
+<section class="paper two">
+  <div><h2>Who uses it</h2>
+  <p>The camera works alone. A ranger only hears from it when there is something to look at, and always decides what to do. After one message it stays quiet for a minute, so that one fire does not fill a phone.</p>
+  <p>The dashed parts are missing. The place in the message is fixed in the code, because we did not finish reading it from GPS.</p></div>
+  <svg viewBox="0 0 360 300" role="img" aria-label="Use cases. The camera's owner places the device and sets how sure it must be. The owner can also look at the saved pictures. The ranger gets a message. Planned: the exact place from GPS and telling the camera that an alarm was false.">
+    <rect class="frame" x="88" y="4" width="184" height="292"/><text class="b" x="180" y="28">Agni Netra</text>
+    <g class="use"><ellipse cx="180" cy="62" rx="82" ry="21"/><text x="180" y="67">Set how sure to be</text><ellipse cx="180" cy="114" rx="82" ry="21"/><text x="180" y="119">Look at saved pictures</text><ellipse cx="180" cy="166" rx="82" ry="21"/><text x="180" y="171">Get a message</text>
+    <ellipse class="later" cx="180" cy="218" rx="82" ry="21"/><text x="180" y="223">See the place</text><ellipse class="later" cx="180" cy="270" rx="82" ry="21"/><text x="180" y="275">Report a mistake</text></g>
+    <path d="M52 62H98M52 68L98 114M306 160L262 166"/><path class="later" d="M306 170L262 218M306 176L262 270"/>
+    <g><circle cx="32" cy="42" r="8"/><path d="M32 50V74M18 58H46M32 74L20 92M32 74L44 92"/><circle cx="326" cy="142" r="8"/><path d="M326 150V174M312 158H340M326 174L314 192M326 174L338 192"/></g><text x="34" y="110">Owner</text><text x="326" y="212">Ranger</text>
+  </svg>
+</section>
+
+<section class="board">
+  <h2>One look, 8,400 guesses</h2>
+  <div class="two">
+    <div><p>YOLO stands for “you only look once”. The picture is fitted into a square of 640 by 640 points, and layers of small filters turn it into three grids. The fine grid is for small flames, the coarse one for large clouds.</p>
+    <math display="block"><msup><mn>80</mn><mn>2</mn></msup><mo>+</mo><msup><mn>40</mn><mn>2</mn></msup><mo>+</mo><msup><mn>20</mn><mn>2</mn></msup><mo>=</mo><mn>8,400</mn></math>
+    <p>Every cell makes one guess of six numbers: where the middle of a box is, how wide and high it is, and how much it looks like fire and like smoke. The last two are squeezed between 0 and 1:</p>
+    <math display="block"><mi>sure</mi><mo>=</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>z</mi></mrow></msup></mrow></mfrac></math></div>
+    <figure class="grids"><div style="--n:80"></div><div style="--n:40"></div><div style="--n:20"></div><figcaption>The same photo with 80, 40 and 20 cells on each side</figcaption></figure>
+  </div>
+</section>
+
+<section class="paper">
+  <h2>Many guesses, one fire</h2>
+  <div class="two">
+    <div><p>Neighbouring cells see the same fire, so they all report it. These are the guesses for this photo that were at least 25% sure. The page keeps the surest and drops those that cover nearly the same place. How much two boxes share is their overlap:</p>
+    <math display="block"><mi>overlap</mi><mo>=</mo><mfrac><mtext>area that both cover</mtext><mtext>area that at least one covers</mtext></mfrac></math>
+    <label for="same">Drop guesses that overlap more than <output id="same-out"></output></label><input id="same" type="range" min="5" max="100" step="5" value="100">
+    <p id="same-say" aria-live="polite"></p></div>
+    <figure><div class="shot"><img src="photos/wall.jpg" alt="Fire across a lake"><div id="guesses"></div></div><figcaption>The detector uses 50%.</figcaption></figure>
+  </div>
+</section>
+
+<section class="board">
+  <h2>How sure is sure enough?</h2>
+  <div class="two">
+    <div><p>A low limit notices more fires and also cries wolf more often. There is no right answer, only a trade. I measured it on 4,306 photos from D-Fire, a collection that the model had never seen.</p>
+    <label for="limit">Send a message from <output id="limit-out"></output> sure</label><input id="limit" type="range" min="5" max="95" step="5" value="50">
+    <p id="trade" aria-live="polite"></p>
+    <p>On the device, three pictures in a row must agree. If pictures were independent, a false alarm in 1 of 10 would shrink to 1 in 1,000, because 0.1³ = 0.001. They are not, since the next picture looks nearly the same. So the real gain is smaller, and I have not measured it.</p></div>
+    <figure><svg id="curve" viewBox="0 0 440 330" role="img" aria-label="Share of fires noticed and false alarms for every limit"></svg></figure>
+  </div>
+</section>
+
+<section class="paper">
+  <h2>How it learned</h2>
+  <div class="two">
+    <div><p>We did not start from zero. YOLOv8m had already learned to see 80 kinds of things in everyday photos, so it knew edges, textures and shapes. We went on with 8,243 photos on which fire and smoke were marked with boxes.</p>
+    <p>In each round the model guesses, a loss measures how wrong the kind and the box are, and all 25.8 million numbers in the model move a little in the direction that makes the loss smaller. We did 25 rounds, about two hours on a computer in Google Colab.</p>
+    <p>After each round we tested on 1,062 other photos of the same collection. The score is the average precision. For one kind, go through all guesses from the surest down, and measure how many are right against how many fires are found. The best is 1. A guess is right if it overlaps the marked box by at least half.</p></div>
+    <figure><svg id="learning" viewBox="0 0 440 300" role="img" aria-label="Average precision after each of 25 rounds, rising from 0.58 to 0.87"></svg><figcaption>Average precision after each round, from our notebook of May 2024</figcaption></figure>
+  </div>
+</section>
+
+<section class="board">
+  <h2>Where it fails</h2>
+  <div class="two">
+    <div><p>0.875 looked very good. Two years later I tested it on D-Fire, and the score fell to about a third.</p>
+    <p>The test photos of 2024 came from the same collection as the training photos, so they shared places, cameras and maybe even fires. The model learned what fire looks like in that collection. In others there is haze, fog, sunset and smoke far away.</p>
+    <p>The lesson: test on pictures from somewhere else before believing a score.</p></div>
+    <figure><dl class="bars"><dt>Our own test photos</dt><dd><i style="width:87.5%"></i>0.875</dd><dt>D-Fire, fire</dt><dd><i style="width:31.3%"></i>0.313</dd><dt>D-Fire, smoke</dt><dd><i style="width:24%"></i>0.240</dd></dl><figcaption>Average precision, 1 is the best</figcaption></figure>
+  </div>
+</section>
+
+<section class="paper two">
+  <div><h2>What comes next</h2>
+  <ul><li><b>Learn from more places.</b> A notebook that trains on D-Fire is ready. I have not run it to the end yet.</li>
+  <li><b>Photos from Nepal.</b> Terai forests, morning fog, and fields that are burned on purpose, with a separate set that is only for testing.</li>
+  <li><b>Use movement.</b> Smoke rises and spreads. Comparing pictures over a minute could tell it from fog.</li>
+  <li><b>Finish the GPS</b>, so that the message has the right place.</li>
+  <li><b>Test outside.</b> Battery, rain and phone signal decide whether it helps, and that is not tested.</li></ul></div>
+  <div><h2>What it is made of</h2>
+  <ul><li>YOLOv8m by Ultralytics, 25.8 million numbers</li><li>On this website, the same model with 8-bit numbers. ONNX Runtime runs it in your browser</li><li>Python and OpenCV on the Raspberry Pi, C++ on the ESP32</li></ul>
+  <p>Until it has proved itself outside, treat it as a prototype and never as the only protection. <a href="https://github.com/Sushan-Adhikari/Agni-Netra">Code, tests and results</a></p></div>
+</section>
+<footer>Made in May 2024 by Sushan Adhikari, Phiroj Kumar Sah and Mahesh Parajuli. Photo: <a id="credit"></a></footer>
+<script type="module" src="how.js"></script>
+</body>
+</html>

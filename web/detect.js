@@ -14,7 +14,8 @@ export function planes(pixels) {
   return out;
 }
 
-const overlap = (a, b) => {
+/** How much two boxes cover the same place: the shared area divided by the area of both together. */
+export const overlap = (a, b) => {
   const w = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x), h = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y);
   if (w <= 0 || h <= 0) return 0;
   return w * h / (a.w * a.h + b.w * b.h - w * h);
@@ -31,7 +32,12 @@ export function boxes(output, place, { least = 0.05, same = 0.5 } = {}) {
     const x = cut((cx - w / 2 - place.x) / place.w), y = cut((cy - h / 2 - place.y) / place.h);
     found.push({ kind: NAMES[kind], score, x, y, w: cut((cx + w / 2 - place.x) / place.w) - x, h: cut((cy + h / 2 - place.y) / place.h) - y });
   }
+  return surest(found, same);
+}
+
+/** Goes from the surest guess to the least sure one, and drops every guess that covers nearly the same place as a surer one. */
+export function surest(found, same) {
   const kept = [];
-  for (const b of found.sort((a, b) => b.score - a.score)) if (!kept.some(k => k.kind === b.kind && overlap(k, b) > same)) kept.push(b);
+  for (const b of [...found].sort((a, b) => b.score - a.score)) if (!kept.some(k => k.kind === b.kind && overlap(k, b) > same)) kept.push(b);
   return kept;
 }

@@ -19,3 +19,4 @@ figcaption{margin-top:.5rem;font-size:1rem}a{color:inherit}
 .proof{display:grid;grid-template-columns:1.25fr 1fr;gap:2rem;align-items:start}.proof img{width:100%;height:auto;background:#fff;display:block}
 footer{padding:1.5rem clamp(1rem,4vw,4rem);font-size:1rem}
 @media(max-width:900px){header,main,.how{grid-template-columns:minmax(0,1fr)}h1 img{width:3.25rem;height:3.25rem}#frame{height:auto;aspect-ratio:4/3;border-width:.35rem}#strip{grid-row:2;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:5.5rem;overflow-x:auto;padding:.25rem}#detail,#trade{min-height:0}}
+.how .more{list-style:none;font-weight:600}
